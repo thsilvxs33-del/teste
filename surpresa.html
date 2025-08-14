@@ -1,0 +1,60 @@
+<!index.html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Coração de Partículas</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      background-color: #000; /* fundo preto pra destacar as partículas */
+    }
+    #valentines {
+      display: none; /* esconde a imagem original, só o efeito aparece */
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Imagem SVG do coração que vamos usar como molde -->
+  <img
+    id="valentines"
+    src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Heart_coraz%C3%B3n.svg/250px-Heart_coraz%C3%B3n.svg.png"
+    alt="Coração"
+  />
+
+  <!-- Biblioteca NextParticle (renderiza tudo com WebGL) -->
+  <script src="https://nextparticle.nextco.de/nextparticle.min.js"></script>
+
+  <!-- Seu código JS que cria o efeito -->
+  <script>
+    const settings = {
+      particleGap: 2,       // espaço entre partículas
+      particleSize: 2,      // tamanho de cada partícula
+      mouseForce: 100,      // força que o mouse aplica
+      noise: 5,             // distorção tipo “ruído”
+      layerCount: 1,        // quantas camadas de partículas
+      layerDistance: 5      // distância entre camadas
+    };
+
+    const heart = new NextParticle({
+      renderer: 'webgl',
+      image: document.querySelector('#valentines'),
+      width: window.innerWidth,
+      height: window.innerHeight,
+      particleGap: settings.particleGap,
+      particleSize: settings.particleSize,
+      mouseForce: settings.mouseForce,
+      noise: settings.noise,
+      layerCount: settings.layerCount,
+      layerDistance: settings.layerDistance
+    });
+
+    // Mantém o canvas redimensionado se mudar o tamanho da janela
+    window.addEventListener('resize', () => {
+      heart.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+
+</body>
+</html>
